@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Utils.Test.AspNetCore/Utils.Test.AspNetCore.csproj" />
+    <Project Path="src/Utils.Test.Messaging.Kafka/Utils.Test.Messaging.Kafka.csproj" />
+    <Project Path="src/Utils.Test.Persistence.Postgres/Utils.Test.Persistence.Postgres.csproj" />
+    <Project Path="src/Utils.Test/Utils.Test.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Utils.Test.Tests.Unit/Utils.Test.Tests.Unit.csproj" />
+  </Folder>
+</Solution>

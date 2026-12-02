@@ -33,7 +33,7 @@ Utils.Test/
   Directory.Packages.props     central package management
   nuget.config                 the private GitHub feed
   dotnet-tools.json            CSharpier
-  Utils.Test.sln
+  Utils.Test.slnx
   src/Utils.Test/                            TestData/, Persistence/
   src/Utils.Test.AspNetCore/
   src/Utils.Test.Messaging.Kafka/
@@ -45,7 +45,7 @@ Utils.Test/
 
 ```bash
 # build
-dotnet build Utils.Test.sln
+dotnet build Utils.Test.slnx
 
 # unit tests (TUnit ships its own runner, so the suite runs as a program)
 dotnet run --project tests/Utils.Test.Tests.Unit
