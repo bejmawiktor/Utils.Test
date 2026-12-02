@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Title>Utils Test Helpers</Title>
+    <Authors>Wiktor Bejma</Authors>
+    <Company />
+    <Description>Test data, builders and assertions for suites built on Utils.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="TUnit.Core" />
+    <PackageReference Include="Utils" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Utils.Test.Tests.Unit" />
+  </ItemGroup>
+</Project>

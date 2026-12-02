@@ -1,0 +1,15 @@
+<Project>
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Allow floating ("*") versions below (TUnit, code coverage), matching
+         the versioning the library repositories use. -->
+    <CentralPackageFloatingVersionsEnabled>true</CentralPackageFloatingVersionsEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="Microsoft.Testing.Extensions.CodeCoverage" Version="*" />
+    <PackageVersion Include="Moq" Version="4.20.72" />
+    <PackageVersion Include="TUnit" Version="*" />
+    <PackageVersion Include="TUnit.Core" Version="*" />
+    <PackageVersion Include="Utils" Version="7.0.1" />
+  </ItemGroup>
+</Project>
