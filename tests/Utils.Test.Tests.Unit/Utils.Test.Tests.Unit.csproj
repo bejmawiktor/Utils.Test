@@ -6,6 +6,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Microsoft.Testing.Extensions.CodeCoverage" />
     <PackageReference Include="Moq" />
     <PackageReference Include="TUnit" />
@@ -13,6 +17,9 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Utils.Test\Utils.Test.csproj" />
+    <ProjectReference Include="..\..\src\Utils.Test.AspNetCore\Utils.Test.AspNetCore.csproj" />
+    <ProjectReference Include="..\..\src\Utils.Test.Messaging.Kafka\Utils.Test.Messaging.Kafka.csproj" />
+    <ProjectReference Include="..\..\src\Utils.Test.Persistence.Postgres\Utils.Test.Persistence.Postgres.csproj" />
   </ItemGroup>
 
   <PropertyGroup Label="FineCodeCoverage">

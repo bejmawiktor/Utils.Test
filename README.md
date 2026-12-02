@@ -1,27 +1,29 @@
 # Utils.Test
 
-Test helpers for suites built on [Utils](../Utils), published as a single
-`Utils.Test` package to the private GitHub feed. The scope is deliberately
-narrow: **TUnit and `Utils`, nothing else.** A unit test project that references
-this package must not gain a dependency on a database driver, a broker or
-ASP.NET Core — that isolation is what keeps the inner loop fast.
+Test helpers for suites built on [Utils](../Utils), published to the private GitHub
+feed. Like `DDD.Test`, the repository holds several packages that ship
+independently: the core package is **TUnit and `Utils`, nothing else**, so a unit
+test project that references it gains no database driver, broker or ASP.NET Core —
+that isolation is what keeps the inner loop fast. Infrastructure helpers live in
+satellite packages next to it.
+
+Everything here is independent of `DDD`. Helpers that need a `DDD` type — event
+dispatchers, DTO repositories, transactional event scopes — belong in `DDD.Test`,
+which sits on top of this repository the way `DDD` sits on `Utils`.
 
 - **Target framework:** `net10.0`
-- **Dependencies:** `Utils`, `TUnit.Core`
 
-## What goes in here
+## Packages
 
-Candidates extracted from the service suites, where each of them exists in three
-near-identical copies today:
-
-| Area | Namespace | What it gives you |
+| Package | Depends on | What it gives you |
 | --- | --- | --- |
-| **TestData** | `Utils.Test.TestData` | `TestCase.Of<T>(data, name)`, `ExpectedErrors.Of(params IError[])`, `ValueValidationErrorPair<T>` and its `ToTestDataRows(...)` projection. |
-| **Functional** | `Utils.Test.Functional` | Assertions and deconstruction helpers over `Result<,>` / `Result<>`. |
-| **Validation** | `Utils.Test.Validation` | Assertions over `ValidationResult<IError>` and named-rule validators. |
+| **Utils.Test** | `Utils`, TUnit | `TestCase.Of<T>(data, name)`, `ExpectedErrors.Of(params IError[])`, `ValueValidationErrorPair<T>` and its `ToTestDataRows(...)` projection; `InMemoryAsyncUnitOfWorkFactory<TUnitOfWork>` for handing an application service its unit of work. |
+| **Utils.Test.AspNetCore** | ASP.NET Core | `TestAuthenticationHandler` (bearer token as the acting user), `ProblemDetails` extension-member readers. |
+| **Utils.Test.Persistence.Postgres** | Testcontainers, Npgsql, EF Core | a Postgres test database: container with the data directory in memory, a template built once and cloned per test, connection-string building, pool clearing; `TestDbContextFactory<TContext>`. |
+| **Utils.Test.Messaging.Kafka** | Confluent.Kafka, Wolverine | the snapshot stack (`SnapshotsContainer`, `SnapshotsPublisher` and their builders, `PublishedSnapshot`). |
 
-Anything that needs a container, a broker, a message bus or ASP.NET Core belongs
-in a `DDD.Test.*` package instead, not here.
+Adding another one is a new project under `src/`, a `PackageVersion` entry and one
+more `Pack` step in `.github/workflows/deploy-nuget.yml`.
 
 ## Layout
 
@@ -31,16 +33,19 @@ Utils.Test/
   Directory.Packages.props     central package management
   nuget.config                 the private GitHub feed
   dotnet-tools.json            CSharpier
-  Utils.Test.sln
-  src/Utils.Test/
-  tests/Utils.Test.Tests.Unit/
+  Utils.Test.slnx
+  src/Utils.Test/                            TestData/, Persistence/
+  src/Utils.Test.AspNetCore/
+  src/Utils.Test.Messaging.Kafka/
+  src/Utils.Test.Persistence.Postgres/
+  tests/Utils.Test.Tests.Unit/               one folder per module
 ```
 
 ## Building & testing
 
 ```bash
 # build
-dotnet build Utils.Test.sln
+dotnet build Utils.Test.slnx
 
 # unit tests (TUnit ships its own runner, so the suite runs as a program)
 dotnet run --project tests/Utils.Test.Tests.Unit
@@ -48,6 +53,10 @@ dotnet run --project tests/Utils.Test.Tests.Unit
 # formatting
 csharpier format .
 ```
+
+The unit suite never starts a container or a broker: container start-up, template
+cloning and reading a live topic are exercised by the services' integration suites,
+which have both to run against.
 
 ## Test conventions
 
@@ -61,6 +70,9 @@ services use:
   where an interface needs a one-off stub
 - `_ = await Assert.That(x).IsEqualTo(y);` — awaited, result discarded
 - the folder layout under `tests/` mirrors the module folders under `src/`
+- lifecycle hooks are written `[Before(HookType.Test)]` / `[After(HookType.Test)]`
+  rather than `[Before(Test)]`: inside this assembly the bare `Test` binds to the
+  `Utils.Test` namespace, not to TUnit's hook type
 
 The test project doubles as living documentation: its `TestDoubles` folder holds
 complete, working implementations rather than mocks.
