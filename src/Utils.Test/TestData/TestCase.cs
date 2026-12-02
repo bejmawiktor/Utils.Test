@@ -1,5 +1,3 @@
-using TUnit.Core;
-
 namespace Utils.Test.TestData;
 
 /// <summary>

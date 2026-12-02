@@ -1,4 +1,3 @@
-using TUnit.Core;
 using Utils.Test.TestData;
 
 namespace Utils.Test.Tests.Unit.TestData;
