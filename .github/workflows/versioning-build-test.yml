@@ -8,6 +8,8 @@ jobs:
   versioning:
     name: 'Versioning'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     outputs:
       previous-version: ${{ steps.get-version.outputs.previous-version }}
       version: ${{ steps.get-version.outputs.version }}
