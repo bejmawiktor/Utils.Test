@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Title>Utils Test Helpers for Kafka</Title>
+    <Authors>Wiktor Bejma</Authors>
+    <Company />
+    <Description>Reading snapshots a service published and publishing inbound ones in tests.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Confluent.Kafka" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="WolverineFx" />
+    <PackageReference Include="WolverineFx.Kafka" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Utils.Test.Tests.Unit" />
+  </ItemGroup>
+</Project>

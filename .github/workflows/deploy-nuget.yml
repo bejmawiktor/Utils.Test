@@ -9,6 +9,9 @@ on:
   
 env:
   UTILS_TEST_PROJECT_PATH: 'src/Utils.Test/Utils.Test.csproj'
+  ASPNETCORE_PROJECT_PATH: 'src/Utils.Test.AspNetCore/Utils.Test.AspNetCore.csproj'
+  KAFKA_PROJECT_PATH: 'src/Utils.Test.Messaging.Kafka/Utils.Test.Messaging.Kafka.csproj'
+  POSTGRES_PROJECT_PATH: 'src/Utils.Test.Persistence.Postgres/Utils.Test.Persistence.Postgres.csproj'
   PACKAGE_OUTPUT_DIRECTORY: ${{ github.workspace }}/output
   NUGET_SOURCE_URL: 'https://nuget.pkg.github.com/${{ secrets.NUGET_USERNAME }}/index.json'
 
@@ -64,8 +67,17 @@ jobs:
       - name: Build
         run: dotnet build --configuration Release --no-restore
 
-      - name: Pack project
+      - name: Pack test project
         run: dotnet pack ${{ env.UTILS_TEST_PROJECT_PATH }} --no-restore --no-build --configuration Release -p:IncludeSymbols=false -p:PackageVersion=${{ steps.remove-v-from-version.outputs.substring }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
+
+      - name: Pack AspNetCore project
+        run: dotnet pack ${{ env.ASPNETCORE_PROJECT_PATH }} --no-restore --no-build --configuration Release -p:IncludeSymbols=false -p:PackageVersion=${{ steps.remove-v-from-version.outputs.substring }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
+
+      - name: Pack Kafka project
+        run: dotnet pack ${{ env.KAFKA_PROJECT_PATH }} --no-restore --no-build --configuration Release -p:IncludeSymbols=false -p:PackageVersion=${{ steps.remove-v-from-version.outputs.substring }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
+
+      - name: Pack Postgres project
+        run: dotnet pack ${{ env.POSTGRES_PROJECT_PATH }} --no-restore --no-build --configuration Release -p:IncludeSymbols=false -p:PackageVersion=${{ steps.remove-v-from-version.outputs.substring }} --output ${{ env.PACKAGE_OUTPUT_DIRECTORY }}
       
       - name: Push packages
         run: dotnet nuget push ${{ env.PACKAGE_OUTPUT_DIRECTORY }}/*.nupkg -k ${{ secrets.NUGET_AUTHENTICATION_TOKEN }} -s ${{ env.NUGET_SOURCE_URL }} --skip-duplicate

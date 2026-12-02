@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Title>Utils Test Helpers for AspNetCore</Title>
+    <Authors>Wiktor Bejma</Authors>
+    <Company />
+    <Description>Acceptance-test helpers for a hosted service: test authentication and problem details.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Utils.Test.Tests.Unit" />
+  </ItemGroup>
+</Project>
